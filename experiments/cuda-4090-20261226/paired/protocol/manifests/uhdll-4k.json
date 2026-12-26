@@ -1,0 +1,1225 @@
+{
+  "format": "lumalut-pairs-v1",
+  "dataset": "UHD-LL · 官方 4K 测试集",
+  "root": "../UHD-LL",
+  "seed": 42,
+  "train_side": 256,
+  "counts": {
+    "train": {
+      "images": 0,
+      "resolutions": {}
+    },
+    "val": {
+      "images": 0,
+      "resolutions": {}
+    },
+    "test": {
+      "images": 150,
+      "resolutions": {
+        "3840×2160": 150
+      }
+    }
+  },
+  "pairs": [
+    {
+      "id": "1003_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1003_UHD_LL.JPG",
+      "gt": "testing_set/gt/1003_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1009_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1009_UHD_LL.JPG",
+      "gt": "testing_set/gt/1009_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1024_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1024_UHD_LL.JPG",
+      "gt": "testing_set/gt/1024_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1043_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1043_UHD_LL.JPG",
+      "gt": "testing_set/gt/1043_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1085_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1085_UHD_LL.JPG",
+      "gt": "testing_set/gt/1085_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1102_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1102_UHD_LL.JPG",
+      "gt": "testing_set/gt/1102_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1124_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1124_UHD_LL.JPG",
+      "gt": "testing_set/gt/1124_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1142_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1142_UHD_LL.JPG",
+      "gt": "testing_set/gt/1142_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1165_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1165_UHD_LL.JPG",
+      "gt": "testing_set/gt/1165_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1184_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1184_UHD_LL.JPG",
+      "gt": "testing_set/gt/1184_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1188_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1188_UHD_LL.JPG",
+      "gt": "testing_set/gt/1188_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1191_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1191_UHD_LL.JPG",
+      "gt": "testing_set/gt/1191_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1223_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1223_UHD_LL.JPG",
+      "gt": "testing_set/gt/1223_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1246_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1246_UHD_LL.JPG",
+      "gt": "testing_set/gt/1246_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1256_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1256_UHD_LL.JPG",
+      "gt": "testing_set/gt/1256_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1277_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1277_UHD_LL.JPG",
+      "gt": "testing_set/gt/1277_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1294_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1294_UHD_LL.JPG",
+      "gt": "testing_set/gt/1294_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1312_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1312_UHD_LL.JPG",
+      "gt": "testing_set/gt/1312_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1315_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1315_UHD_LL.JPG",
+      "gt": "testing_set/gt/1315_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1335_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1335_UHD_LL.JPG",
+      "gt": "testing_set/gt/1335_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1338_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1338_UHD_LL.JPG",
+      "gt": "testing_set/gt/1338_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1354_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1354_UHD_LL.JPG",
+      "gt": "testing_set/gt/1354_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1357_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1357_UHD_LL.JPG",
+      "gt": "testing_set/gt/1357_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1365_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1365_UHD_LL.JPG",
+      "gt": "testing_set/gt/1365_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1378_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1378_UHD_LL.JPG",
+      "gt": "testing_set/gt/1378_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1388_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1388_UHD_LL.JPG",
+      "gt": "testing_set/gt/1388_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1400_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1400_UHD_LL.JPG",
+      "gt": "testing_set/gt/1400_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1417_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1417_UHD_LL.JPG",
+      "gt": "testing_set/gt/1417_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "142_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/142_UHD_LL.JPG",
+      "gt": "testing_set/gt/142_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1446_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1446_UHD_LL.JPG",
+      "gt": "testing_set/gt/1446_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1453_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1453_UHD_LL.JPG",
+      "gt": "testing_set/gt/1453_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1464_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1464_UHD_LL.JPG",
+      "gt": "testing_set/gt/1464_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1475_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1475_UHD_LL.JPG",
+      "gt": "testing_set/gt/1475_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1513_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1513_UHD_LL.JPG",
+      "gt": "testing_set/gt/1513_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "152_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/152_UHD_LL.JPG",
+      "gt": "testing_set/gt/152_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1539_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1539_UHD_LL.JPG",
+      "gt": "testing_set/gt/1539_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1558_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1558_UHD_LL.JPG",
+      "gt": "testing_set/gt/1558_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1583_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1583_UHD_LL.JPG",
+      "gt": "testing_set/gt/1583_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1594_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1594_UHD_LL.JPG",
+      "gt": "testing_set/gt/1594_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1606_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1606_UHD_LL.JPG",
+      "gt": "testing_set/gt/1606_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "161_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/161_UHD_LL.JPG",
+      "gt": "testing_set/gt/161_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1628_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1628_UHD_LL.JPG",
+      "gt": "testing_set/gt/1628_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1637_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1637_UHD_LL.JPG",
+      "gt": "testing_set/gt/1637_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1649_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1649_UHD_LL.JPG",
+      "gt": "testing_set/gt/1649_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "164_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/164_UHD_LL.JPG",
+      "gt": "testing_set/gt/164_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1662_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1662_UHD_LL.JPG",
+      "gt": "testing_set/gt/1662_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1663_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1663_UHD_LL.JPG",
+      "gt": "testing_set/gt/1663_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1671_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1671_UHD_LL.JPG",
+      "gt": "testing_set/gt/1671_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1678_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1678_UHD_LL.JPG",
+      "gt": "testing_set/gt/1678_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1682_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1682_UHD_LL.JPG",
+      "gt": "testing_set/gt/1682_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1686_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1686_UHD_LL.JPG",
+      "gt": "testing_set/gt/1686_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1694_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1694_UHD_LL.JPG",
+      "gt": "testing_set/gt/1694_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1701_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1701_UHD_LL.JPG",
+      "gt": "testing_set/gt/1701_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "170_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/170_UHD_LL.JPG",
+      "gt": "testing_set/gt/170_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1718_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1718_UHD_LL.JPG",
+      "gt": "testing_set/gt/1718_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1725_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1725_UHD_LL.JPG",
+      "gt": "testing_set/gt/1725_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "172_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/172_UHD_LL.JPG",
+      "gt": "testing_set/gt/172_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1756_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1756_UHD_LL.JPG",
+      "gt": "testing_set/gt/1756_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "175_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/175_UHD_LL.JPG",
+      "gt": "testing_set/gt/175_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1768_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1768_UHD_LL.JPG",
+      "gt": "testing_set/gt/1768_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1778_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1778_UHD_LL.JPG",
+      "gt": "testing_set/gt/1778_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1785_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1785_UHD_LL.JPG",
+      "gt": "testing_set/gt/1785_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1791_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1791_UHD_LL.JPG",
+      "gt": "testing_set/gt/1791_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1792_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1792_UHD_LL.JPG",
+      "gt": "testing_set/gt/1792_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "17_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/17_UHD_LL.JPG",
+      "gt": "testing_set/gt/17_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1801_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1801_UHD_LL.JPG",
+      "gt": "testing_set/gt/1801_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1808_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1808_UHD_LL.JPG",
+      "gt": "testing_set/gt/1808_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1838_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1838_UHD_LL.JPG",
+      "gt": "testing_set/gt/1838_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1917_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1917_UHD_LL.JPG",
+      "gt": "testing_set/gt/1917_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "199_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/199_UHD_LL.JPG",
+      "gt": "testing_set/gt/199_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "1_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/1_UHD_LL.JPG",
+      "gt": "testing_set/gt/1_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "200_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/200_UHD_LL.JPG",
+      "gt": "testing_set/gt/200_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "2017_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/2017_UHD_LL.JPG",
+      "gt": "testing_set/gt/2017_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "2025_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/2025_UHD_LL.JPG",
+      "gt": "testing_set/gt/2025_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "2034_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/2034_UHD_LL.JPG",
+      "gt": "testing_set/gt/2034_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "2042_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/2042_UHD_LL.JPG",
+      "gt": "testing_set/gt/2042_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "2045_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/2045_UHD_LL.JPG",
+      "gt": "testing_set/gt/2045_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "204_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/204_UHD_LL.JPG",
+      "gt": "testing_set/gt/204_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "2068_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/2068_UHD_LL.JPG",
+      "gt": "testing_set/gt/2068_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "2142_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/2142_UHD_LL.JPG",
+      "gt": "testing_set/gt/2142_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "2145_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/2145_UHD_LL.JPG",
+      "gt": "testing_set/gt/2145_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "223_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/223_UHD_LL.JPG",
+      "gt": "testing_set/gt/223_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "230_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/230_UHD_LL.JPG",
+      "gt": "testing_set/gt/230_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "231_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/231_UHD_LL.JPG",
+      "gt": "testing_set/gt/231_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "240_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/240_UHD_LL.JPG",
+      "gt": "testing_set/gt/240_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "247_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/247_UHD_LL.JPG",
+      "gt": "testing_set/gt/247_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "272_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/272_UHD_LL.JPG",
+      "gt": "testing_set/gt/272_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "278_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/278_UHD_LL.JPG",
+      "gt": "testing_set/gt/278_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "286_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/286_UHD_LL.JPG",
+      "gt": "testing_set/gt/286_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "288_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/288_UHD_LL.JPG",
+      "gt": "testing_set/gt/288_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "28_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/28_UHD_LL.JPG",
+      "gt": "testing_set/gt/28_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "292_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/292_UHD_LL.JPG",
+      "gt": "testing_set/gt/292_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "29_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/29_UHD_LL.JPG",
+      "gt": "testing_set/gt/29_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "306_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/306_UHD_LL.JPG",
+      "gt": "testing_set/gt/306_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "345_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/345_UHD_LL.JPG",
+      "gt": "testing_set/gt/345_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "353_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/353_UHD_LL.JPG",
+      "gt": "testing_set/gt/353_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "371_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/371_UHD_LL.JPG",
+      "gt": "testing_set/gt/371_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "375_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/375_UHD_LL.JPG",
+      "gt": "testing_set/gt/375_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "385_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/385_UHD_LL.JPG",
+      "gt": "testing_set/gt/385_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "389_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/389_UHD_LL.JPG",
+      "gt": "testing_set/gt/389_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "394_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/394_UHD_LL.JPG",
+      "gt": "testing_set/gt/394_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "399_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/399_UHD_LL.JPG",
+      "gt": "testing_set/gt/399_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "40_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/40_UHD_LL.JPG",
+      "gt": "testing_set/gt/40_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "425_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/425_UHD_LL.JPG",
+      "gt": "testing_set/gt/425_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "434_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/434_UHD_LL.JPG",
+      "gt": "testing_set/gt/434_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "441_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/441_UHD_LL.JPG",
+      "gt": "testing_set/gt/441_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "442_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/442_UHD_LL.JPG",
+      "gt": "testing_set/gt/442_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "453_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/453_UHD_LL.JPG",
+      "gt": "testing_set/gt/453_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "457_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/457_UHD_LL.JPG",
+      "gt": "testing_set/gt/457_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "462_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/462_UHD_LL.JPG",
+      "gt": "testing_set/gt/462_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "47_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/47_UHD_LL.JPG",
+      "gt": "testing_set/gt/47_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "499_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/499_UHD_LL.JPG",
+      "gt": "testing_set/gt/499_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "507_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/507_UHD_LL.JPG",
+      "gt": "testing_set/gt/507_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "545_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/545_UHD_LL.JPG",
+      "gt": "testing_set/gt/545_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "54_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/54_UHD_LL.JPG",
+      "gt": "testing_set/gt/54_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "584_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/584_UHD_LL.JPG",
+      "gt": "testing_set/gt/584_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "60_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/60_UHD_LL.JPG",
+      "gt": "testing_set/gt/60_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "627_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/627_UHD_LL.JPG",
+      "gt": "testing_set/gt/627_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "63_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/63_UHD_LL.JPG",
+      "gt": "testing_set/gt/63_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "649_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/649_UHD_LL.JPG",
+      "gt": "testing_set/gt/649_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "674_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/674_UHD_LL.JPG",
+      "gt": "testing_set/gt/674_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "677_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/677_UHD_LL.JPG",
+      "gt": "testing_set/gt/677_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "685_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/685_UHD_LL.JPG",
+      "gt": "testing_set/gt/685_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "690_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/690_UHD_LL.JPG",
+      "gt": "testing_set/gt/690_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "692_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/692_UHD_LL.JPG",
+      "gt": "testing_set/gt/692_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "697_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/697_UHD_LL.JPG",
+      "gt": "testing_set/gt/697_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "704_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/704_UHD_LL.JPG",
+      "gt": "testing_set/gt/704_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "708_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/708_UHD_LL.JPG",
+      "gt": "testing_set/gt/708_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "70_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/70_UHD_LL.JPG",
+      "gt": "testing_set/gt/70_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "720_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/720_UHD_LL.JPG",
+      "gt": "testing_set/gt/720_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "727_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/727_UHD_LL.JPG",
+      "gt": "testing_set/gt/727_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "741_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/741_UHD_LL.JPG",
+      "gt": "testing_set/gt/741_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "752_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/752_UHD_LL.JPG",
+      "gt": "testing_set/gt/752_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "769_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/769_UHD_LL.JPG",
+      "gt": "testing_set/gt/769_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "771_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/771_UHD_LL.JPG",
+      "gt": "testing_set/gt/771_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "788_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/788_UHD_LL.JPG",
+      "gt": "testing_set/gt/788_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "7_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/7_UHD_LL.JPG",
+      "gt": "testing_set/gt/7_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "810_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/810_UHD_LL.JPG",
+      "gt": "testing_set/gt/810_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "869_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/869_UHD_LL.JPG",
+      "gt": "testing_set/gt/869_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "874_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/874_UHD_LL.JPG",
+      "gt": "testing_set/gt/874_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "879_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/879_UHD_LL.JPG",
+      "gt": "testing_set/gt/879_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "890_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/890_UHD_LL.JPG",
+      "gt": "testing_set/gt/890_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "895_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/895_UHD_LL.JPG",
+      "gt": "testing_set/gt/895_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "8_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/8_UHD_LL.JPG",
+      "gt": "testing_set/gt/8_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "914_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/914_UHD_LL.JPG",
+      "gt": "testing_set/gt/914_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "920_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/920_UHD_LL.JPG",
+      "gt": "testing_set/gt/920_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "945_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/945_UHD_LL.JPG",
+      "gt": "testing_set/gt/945_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "94_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/94_UHD_LL.JPG",
+      "gt": "testing_set/gt/94_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "967_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/967_UHD_LL.JPG",
+      "gt": "testing_set/gt/967_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "999_uhd_ll",
+      "split": "test",
+      "input": "testing_set/input/999_UHD_LL.JPG",
+      "gt": "testing_set/gt/999_UHD_LL.JPG",
+      "width": 3840,
+      "height": 2160
+    }
+  ]
+}

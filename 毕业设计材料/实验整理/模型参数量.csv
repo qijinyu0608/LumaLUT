@@ -1,0 +1,8 @@
+﻿模型,非LUT可学习参数,LUT可学习参数,可学习参数合计,权重路径,权重SHA256
+global,316,58956,59272,experiments/global.pt,5cca35bab202c042d37c6d0a11f6ceadd74ae8356c43374ce12f39b0b4b0fe8e
+spatial,416,58956,59372,experiments/spatial.pt,57e168c329568fd5b4afdd23a3cb934b21d223750be632cf97093bcda3cc7b97
+zeng,270083,323433,593516,.external/zeng-srgb/classifier.pth | .external/zeng-srgb/LUTs.pth,bae9865395625ecae58cfe86147e521093bb1e29e7b2544e02adb238b8035021 | c1bb2bc4b7239c1a7e96159f5923123ba796b1fceb0b8c3132b423ea825b821a
+uhdfour,33641978,0,33641978,.external/UHD_checkpoint.pt,c4f6377a8dd4b7189344f45d90b09fce551acfe7024d4a39669a4e0ae44d1fd7
+zero_dce,79416,0,79416,.external/Zero-DCE/Zero-DCE_code/snapshots/Epoch99.pth,a4395acb874f320375d9704997cef874eaaaaa26a1777ceb29a92b70f74c3612
+retinexformer,1605701,0,1605701,.external/LOL_v1.pth,9b4810dc51322fab70be8658ee0ad1df64a54aa814497b7849767baa2ff32cd1
+hvi_cidnet,1975569,0,1975569,.external/wo_perc.pth,2c5afb426fee910dd9806b4e6214f05914fb5988b7982a4624560815aefce2b5

@@ -1,0 +1,96 @@
+{
+  "dataset": "UHD-LL · 官方 4K 测试集",
+  "split": "test",
+  "device": "mps",
+  "device_name": "Apple M5 Pro (MPS)",
+  "pytorch": "2.15.0",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "timestamp_utc": "2026-12-10T12:08:44.925607+00:00",
+  "resolutions": [
+    "3840×2160"
+  ],
+  "images": 1,
+  "warmup": 1,
+  "repeats": 3,
+  "memory_label": "MPS 采样增量 MiB",
+  "tile_rows": 0,
+  "downsample_long_edge": 960,
+  "manifest": {
+    "path": "data/prepared/uhdll-4k.json",
+    "sha256": "d528469877c3ac3d1187c240413fa352adafc32da56a09043edb06e45c0d60a7"
+  },
+  "checkpoints": {},
+  "references": [
+    {
+      "method": "zeng",
+      "source": ".external/zeng-srgb/classifier.pth",
+      "checkpoint": ".external/zeng-srgb/LUTs.pth",
+      "sha256": "c1bb2bc4b7239c1a7e96159f5923123ba796b1fceb0b8c3132b423ea825b821a",
+      "source_sha256": "bae9865395625ecae58cfe86147e521093bb1e29e7b2544e02adb238b8035021"
+    },
+    {
+      "method": "uhdfour",
+      "source": ".external/uhdfour-reference",
+      "checkpoint": ".external/UHD_checkpoint.pt",
+      "sha256": "c4f6377a8dd4b7189344f45d90b09fce551acfe7024d4a39669a4e0ae44d1fd7",
+      "source_sha256": "a7d51715ce96fd50101c60efb2705154542790be66d8018a9f2c7e0001df7f96"
+    }
+  ],
+  "summary": {
+    "zeng": {
+      "ms": 5.043582990765572,
+      "psnr": 9.515939992382844,
+      "ssim": 0.24236273765563965,
+      "gradient_mae": 0.026226837188005447,
+      "memory_mib": 96.0,
+      "total_allocated_mib": 421.47998046875,
+      "p95_ms": 6.632945220917463
+    },
+    "uhdfour": {
+      "ms": 288.71866688132286,
+      "psnr": 18.138489883845946,
+      "ssim": 0.7773349285125732,
+      "gradient_mae": 0.008484141901135445,
+      "memory_mib": 776.0,
+      "total_allocated_mib": 1302.47998046875,
+      "p95_ms": 288.76362908631563
+    }
+  },
+  "per_image": [
+    {
+      "id": "1003_uhd_ll",
+      "width": 3840,
+      "height": 2160,
+      "method": "zeng",
+      "ms": 5.043582990765572,
+      "repeats_ms": [
+        5.043582990765572,
+        6.8095410242676735,
+        4.991500172764063
+      ],
+      "memory_mib": 96.0,
+      "total_allocated_mib": 421.47998046875,
+      "psnr": 9.515939992382844,
+      "ssim": 0.24236273765563965,
+      "gradient_mae": 0.026226837188005447
+    },
+    {
+      "id": "1003_uhd_ll",
+      "width": 3840,
+      "height": 2160,
+      "method": "uhdfour",
+      "ms": 288.71866688132286,
+      "repeats_ms": [
+        288.7686248868704,
+        288.71866688132286,
+        287.69175009801984
+      ],
+      "memory_mib": 776.0,
+      "total_allocated_mib": 1302.47998046875,
+      "psnr": 18.138489883845946,
+      "ssim": 0.7773349285125732,
+      "gradient_mae": 0.008484141901135445
+    }
+  ],
+  "note": "耗时含缩略图、权重预测、查表及所需缩放，不含读盘、传输、指标计算与编码。MPS 为 1 ms 轮询捕捉到的 PyTorch 活跃分配增量，瞬时峰值可能更高。"
+}

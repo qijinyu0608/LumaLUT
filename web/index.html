@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>LumaLUT · 4K 低照度增强实验工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231c1c1c'/%3E%3Cpath d='m7 16 13-9 13 9-13 9zM7 22l13 9 13-9' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/benchmark.css">
+  <link rel="stylesheet" href="css/comparisons.css">
+  <link rel="stylesheet" href="css/inspection.css">
+  <link rel="stylesheet" href="css/evaluation.css">
+  <link rel="stylesheet" href="css/batch-evaluation.css">
+  <link rel="stylesheet" href="css/error-inspector.css">
+  <link rel="stylesheet" href="css/notebook.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar" aria-label="工作台导航和队列">
+    <div class="sidebar-head">
+      <a class="brand" href="#workspace" aria-label="LumaLUT 工作台"><span data-icon="brand"></span>LumaLUT</a>
+      <button class="icon-button" id="hide-sidebar" aria-label="收起侧栏" title="收起侧栏"><span data-icon="sidebar"></span></button>
+    </div>
+    <nav aria-label="主导航" class="main-nav">
+      <a href="#workspace" aria-current="page"><span data-icon="adjust"></span>增强工作台</a>
+      <button id="show-evaluation" aria-haspopup="dialog" disabled><span data-icon="fit"></span>配对评估</button>
+      <button id="show-batch" aria-haspopup="dialog" disabled><span data-icon="layers"></span>批量评估</button>
+      <button id="show-comparisons" aria-haspopup="dialog"><span data-icon="split"></span>定性对照</button>
+      <button id="show-benchmark" aria-haspopup="dialog"><span data-icon="chart"></span>实验结果</button>
+      <button id="show-notebook" aria-haspopup="dialog"><span data-icon="book"></span>实验本</button>
+    </nav>
+    <section class="queue" aria-labelledby="queue-title">
+      <div class="section-top">
+        <h2 id="queue-title">图像队列 <span id="count" class="count">0</span></h2>
+        <button class="icon-button" id="queue-add" aria-label="添加图像" title="添加图像"><span data-icon="plus"></span></button>
+      </div>
+      <div id="queue" class="queue-track"></div>
+      <div class="queue-tools">
+        <button id="undo-clear" class="plain" hidden>撤销</button>
+        <button id="remove-current" class="plain" disabled>移除当前</button>
+        <button id="clear" class="plain" disabled>清空</button>
+      </div>
+    </section>
+    <div class="sidebar-foot">
+      <span data-icon="device"></span>
+      <div><strong>本机处理</strong><span id="engine" class="engine" title="图像仅在本机处理">检测渲染环境</span></div>
+    </div>
+  </aside>
+  <button id="sidebar-backdrop" aria-label="关闭侧栏" tabindex="-1"></button>
+
+  <main class="workspace" id="workspace">
+    <header class="workspace-head">
+      <button class="icon-button" id="show-sidebar" aria-label="展开侧栏" title="展开侧栏" aria-controls="sidebar"><span data-icon="sidebar"></span></button>
+      <h1>低照度增强</h1>
+      <span class="workspace-subtitle">4K 图像 · 自适应 3D LUT</span>
+      <div class="workspace-actions">
+        <button class="secondary" id="import"><span data-icon="upload"></span>导入<span class="action-extra">图像</span></button>
+        <input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+        <button class="secondary" id="export-all" disabled title="对整条队列应用当前设置，导出 ZIP" aria-label="批量导出"><span data-icon="layers"></span><span class="action-extra">批量导出</span></button>
+        <button class="primary" id="export" disabled aria-label="导出当前图像" title="以原尺寸导出 PNG"><span data-icon="download"></span>导出<span class="action-extra"> PNG</span></button>
+      </div>
+    </header>
+    <div id="export-meter" class="export-meter" hidden><progress id="export-progress" aria-label="导出进度"></progress><span id="export-caption"></span></div>
+
+    <div class="work-grid">
+      <div class="visual-column">
+        <section class="viewer card" aria-label="图像预览">
+          <div class="viewer-head">
+            <div class="image-meta">
+              <div class="image-details">
+                <div class="file-title"><strong id="photo-name">等待图像</strong><span class="sample-tag" id="sample-tag" hidden>示例</span></div>
+                <span id="dimensions" class="mono"></span>
+              </div>
+            </div>
+            <div class="queue-nav" role="group" aria-label="切换队列图像">
+              <button id="queue-prev" class="icon-button" aria-label="上一张" title="上一张" disabled><span data-icon="prev"></span></button>
+              <output id="queue-position" aria-label="当前图像在队列中的位置">0 / 0</output>
+              <button id="queue-next" class="icon-button" aria-label="下一张" title="下一张" disabled><span data-icon="next"></span></button>
+            </div>
+            <button class="icon-button" id="fullscreen" title="全屏预览" aria-label="全屏预览" aria-pressed="false" hidden><span data-icon="expand"></span></button>
+          </div>
+          <div id="stage" class="stage">
+            <div id="photo" class="photo" data-view="split" tabindex="0" aria-label="图像预览，放大后用方向键平移" hidden>
+              <canvas id="preview" aria-label="图像增强预览"></canvas>
+              <span class="view-label before"><i></i>原图</span><span class="view-label after"><i></i>增强后</span>
+              <div id="divider" class="divider"><span data-icon="arrows"></span><output id="split-value" aria-hidden="true">50%</output></div>
+              <input id="split" type="range" min="0" max="100" value="50" aria-label="原图和增强图的对比分界">
+            </div>
+            <div id="navigator" class="navigator" aria-hidden="true" title="点击或拖动以定位预览" hidden>
+              <img id="navigator-image" alt="" draggable="false">
+              <div id="navigator-crop"></div>
+            </div>
+            <div id="empty" class="empty"><span data-icon="image"></span><b>拖入低光照片</b><span>支持 JPG、PNG 和 WebP，可同时导入多张。</span><button class="secondary" id="sample">载入示例</button></div>
+          </div>
+          <div class="viewer-bar">
+            <div class="tabs" role="group" aria-label="预览模式">
+              <button data-view="split" aria-pressed="true"><span data-icon="split"></span>对比</button>
+              <button data-view="original" aria-pressed="false">原图</button>
+              <button data-view="enhanced" aria-pressed="false">增强图</button>
+            </div>
+            <span id="viewer-mode-hint">拖动分界线对比</span>
+            <div class="zoom-tools" role="group" aria-label="预览缩放">
+              <div class="zoom-step">
+                <button class="icon-button" id="zoom-out" aria-label="缩小" title="缩小" disabled><span data-icon="minus"></span></button>
+                <output id="zoom-level" title="相对于适应窗口的缩放倍率">1×</output>
+                <button class="icon-button" id="zoom-in" aria-label="放大" title="放大" disabled><span data-icon="plus"></span></button>
+              </div>
+              <button class="icon-button zoom-fit" id="zoom-reset" aria-label="适应窗口" title="适应窗口" disabled><span data-icon="fit"></span></button>
+              <button class="icon-button zoom-native" id="zoom-native" aria-label="像素 1:1" title="按原图像素查看" aria-pressed="false" disabled>1:1</button>
+            </div>
+          </div>
+        </section>
+
+        <details id="inspection" class="inspection card">
+          <summary><span data-icon="tiles"></span>算法检查<span class="inspection-cue">引导图、输入统计与 LUT 系数</span><span class="inspection-chevron" data-icon="next"></span></summary>
+          <p id="inspection-empty" class="inspection-empty">载入图像后可查看输入特征与混合系数。</p>
+          <div id="inspection-content" hidden>
+            <p id="inspection-context"></p>
+            <div class="inspection-columns">
+              <section><h3 id="inspection-map-title">局部亮度图</h3><p class="inspection-caption">16 × 16 网格</p>
+                <canvas id="inspection-map" width="16" height="16" role="img" aria-label="局部平均亮度"></canvas>
+                <div class="inspection-scale" aria-hidden="true"><span>0</span><i></i><span id="inspection-map-max">255</span></div>
+                <p class="inspection-caption" id="inspection-map-use"></p>
+              </section>
+              <section><h3>输入统计</h3><p class="inspection-caption">64 × 64 缩略图 · 归一化值</p>
+                <dl id="inspection-features"></dl>
+              </section>
+              <section class="inspection-coefficients"><h3>LUT 混合系数</h3><p class="inspection-caption" id="inspection-mix-origin"></p>
+                <table id="inspection-mix" aria-label="各基底 LUT 的混合系数">
+                  <thead><tr><th scope="col">基底</th><th scope="col">常规 LUT</th><th scope="col" id="inspection-shadow">暗部 LUT</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </section>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <aside class="settings" aria-labelledby="settings-heading">
+        <div class="section-top panel-title">
+          <h2 id="settings-heading">增强设置</h2>
+          <button class="plain" id="reset" title="恢复主组固定引导、100% 强度和暗部降噪"><span data-icon="reset"></span>重置</button>
+        </div>
+        <div id="model-info" class="model-info">
+          <div class="section-top">
+            <label for="model-source">模型版本</label>
+            <button type="button" class="plain" id="load-model" title="从本机载入 LumaLUT 权重文件">载入权重</button>
+          </div>
+          <select id="model-source" disabled>
+            <option value="uhdll">UHD-LL · 原划分（历史版）</option>
+            <option value="builtin">内置自适应 LUT</option>
+            <option value="custom">自定义权重文件…</option>
+          </select>
+          <div class="model-meta"><span id="model-name" aria-live="polite">正在读取权重…</span>
+            <button class="plain" id="show-training" aria-haspopup="dialog" hidden>训练记录</button>
+          </div>
+          <input id="model-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <div class="settings-body">
+          <fieldset class="method-group">
+            <legend>增强方式</legend>
+            <label class="method">
+              <input type="radio" name="method" value="spatial" checked>
+              <span id="spatial-label">固定引导</span>
+            </label>
+            <label class="method" id="guided-option">
+              <input type="radio" name="method" value="guided">
+              <span>可学习引导</span>
+            </label>
+            <label class="method">
+              <input type="radio" name="method" value="global">
+              <span id="global-label">全局 LUT</span>
+            </label>
+          </fieldset>
+          <p id="method-hint" class="setting-hint"></p>
+          <div class="strength">
+            <label for="strength">增强强度</label>
+            <div class="strength-entry"><input id="strength-value" type="number" min="0" max="100" value="100" aria-label="增强强度百分比"><span aria-hidden="true">%</span></div>
+            <input id="strength" type="range" min="0" max="100" value="100">
+            <div class="range-labels" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          </div>
+          <label class="refine"><span><strong>暗部降噪</strong><small>在查表前减弱暗处的细小噪点</small></span><input id="refine" type="checkbox"></label>
+        </div>
+
+        <section class="hist-section" aria-labelledby="hist-title">
+          <div class="section-top"><h3 id="hist-title">亮度分布</h3><span class="hist-source">缩略图估计</span></div>
+          <div class="hist-frame"><canvas id="histogram" width="576" height="152" aria-label="原图和增强图的亮度直方图"></canvas></div>
+          <div class="hist-legend"><span><i></i>原图</span><span><i></i>增强后</span><span class="hist-axis">0 – 255</span></div>
+        </section>
+
+        <div class="recipe-actions">
+          <h3>实验配置</h3>
+          <button class="secondary" id="open-recipe"><span data-icon="folder"></span>读取配置</button>
+          <button class="secondary" id="save-recipe"><span data-icon="save"></span>保存配置</button>
+          <input id="recipe-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="workspace-footer"><p id="export-result" class="export-result" role="status" hidden></p><div class="feedback"><span id="status" role="status" aria-live="polite"></span><button class="icon-button" id="dismiss-feedback" aria-label="关闭提示" hidden><span data-icon="close"></span></button></div></footer>
+  </main>
+
+  <dialog id="evaluation-dialog" class="card" aria-labelledby="evaluation-title">
+    <div class="section-top eval-heading">
+      <h2 id="evaluation-title"><span data-icon="fit"></span>配对画质评估</h2>
+      <button id="close-evaluation" class="icon-button" aria-label="关闭配对评估"><span data-icon="close"></span></button>
+    </div>
+    <div class="eval-body">
+      <p class="eval-intro">选择同一场景、同一尺寸且逐像素对齐的参考图，测量增强前后的画质。</p>
+      <div class="eval-pair">
+        <section>
+          <div class="eval-frame"><span data-icon="image" aria-hidden="true"></span><img id="eval-source-thumb" alt="当前低照度图像的缩略图" hidden></div>
+          <div class="eval-file-info">
+            <div class="eval-file-head"><h3 id="eval-display-title">当前输入</h3>
+              <div id="eval-view-tools" class="tabs" role="group" aria-label="与参考真值对照的图像" hidden>
+                <button id="eval-view-original" aria-pressed="true">原图</button>
+                <button id="eval-view-enhanced" aria-pressed="false">增强图</button>
+              </div>
+            </div>
+            <p id="eval-source"></p>
+          </div>
+        </section>
+        <section>
+          <div class="eval-frame"><span data-icon="image" aria-hidden="true"></span><img id="eval-reference-thumb" alt="参考真值缩略图" hidden></div>
+          <div class="eval-file-info"><h3>参考真值 <abbr title="Ground Truth">GT</abbr></h3><p id="eval-reference">尚未选择参考图</p></div>
+        </section>
+      </div>
+      <div class="eval-pick-actions">
+        <button class="secondary" id="eval-pick"><span data-icon="upload"></span>选择参考图</button>
+        <input type="file" id="eval-file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button class="plain" id="eval-example" hidden>载入示例真值</button>
+      </div>
+      <div class="eval-config"><h3>当前增强设置</h3><p id="eval-context"></p></div>
+      <div class="eval-run-actions">
+        <button class="primary" id="eval-run" disabled><span data-icon="chart"></span>开始评估</button>
+        <button class="secondary" id="eval-cancel" hidden>取消评估</button>
+        <span id="eval-status" role="status" aria-live="polite"></span>
+      </div>
+      <progress id="eval-progress" max="1" value="0" aria-label="逐像素评估进度" hidden></progress>
+      <div id="eval-results"></div>
+      <div id="error-inspector" hidden></div>
+      <div class="eval-footer">
+        <details class="eval-notes"><summary>指标与适用条件</summary>
+          <p>使用原分辨率 8 位 sRGB 的三个颜色通道。输入和参考图须完全不透明，图像配准由使用者确认。工作台中的花束和色卡示例附带 UHD-LL 参考真值。</p>
+          <dl>
+            <div><dt>PSNR ↑</dt><dd>由 RGB 均方误差计算，单位为 dB。逐像素相同时记为 ∞。</dd></div>
+            <div><dt>SSIM ↑</dt><dd>逐通道计算 11×11 高斯窗口的结构相似性，σ = 1.5，仅统计完整窗口。任一边小于 11 像素时该项留空。</dd></div>
+            <div><dt>MAE ↓</dt><dd>RGB 绝对误差的均值，数值范围为 0 到 1。</dd></div>
+          </dl>
+        </details>
+        <div class="eval-record-actions">
+          <button class="secondary" id="eval-export" disabled><span data-icon="download"></span>导出评估 CSV</button>
+          <button class="secondary" id="eval-save" disabled><span data-icon="book"></span>存入实验本</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="batch-dialog" class="card lab-dialog" aria-labelledby="batch-title">
+    <div class="section-top lab-heading"><h2 id="batch-title"><span data-icon="chart"></span>批量配对评估</h2><button id="batch-close" class="icon-button" aria-label="关闭批量评估"><span data-icon="close"></span></button></div>
+    <div id="batch-body"></div>
+  </dialog>
+
+  <dialog id="notebook-dialog" class="card lab-dialog" aria-labelledby="notebook-title">
+    <div class="section-top lab-heading"><h2 id="notebook-title"><span data-icon="book"></span>本机实验本</h2><button id="notebook-close" class="icon-button" aria-label="关闭实验本"><span data-icon="close"></span></button></div>
+    <div id="notebook-body"></div>
+  </dialog>
+
+  <dialog id="benchmark-dialog" class="card" aria-labelledby="benchmark-title">
+    <div class="section-top"><h2 id="benchmark-title">实验结果</h2><select id="report-source" aria-label="实验数据来源"></select><button id="close-benchmark" class="icon-button" aria-label="关闭"><span data-icon="close"></span></button></div>
+    <div id="benchmark-data"></div>
+  </dialog>
+
+  <dialog id="comparison-dialog" class="card" aria-labelledby="comparison-title">
+    <div class="section-top comparison-heading"><h2 id="comparison-title">定性对照</h2><button id="close-comparisons" class="icon-button" aria-label="关闭定性对照"><span data-icon="close"></span></button></div>
+    <div class="comparison-body">
+      <p id="comparison-origin"></p>
+      <div class="comparison-tools">
+        <label>实验来源<select id="comparison-source"></select></label>
+        <label>测试样本<select id="comparison-sample"></select></label>
+        <div class="tabs" role="group" aria-label="取景范围">
+          <button id="compare-overview" aria-pressed="true">整图预览</button><button id="compare-detail" aria-pressed="false">原图细节</button>
+        </div>
+      </div>
+      <p id="comparison-region"></p>
+      <div class="comparison-pair">
+        <section><label for="method-left">方法 A</label><select id="method-left"></select><div class="comparison-frame"><img id="image-left" alt="方法 A 输出"></div><p id="metrics-left"></p></section>
+        <section><label for="method-right">方法 B</label><select id="method-right"></select><div class="comparison-frame"><img id="image-right" alt="方法 B 输出"></div><p id="metrics-right"></p></section>
+      </div>
+      <div class="comparison-footer"><span id="comparison-status" role="status"></span><button class="secondary" id="retry-comparison" hidden>重新读取</button><button class="primary" id="save-comparison" disabled><span data-icon="download"></span>导出对照图 PNG</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

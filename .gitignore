@@ -1,0 +1,42 @@
+# 本机环境、缓存和凭据
+.venv/
+.ruff_cache/
+/.external/
+/data/
+
+# 实验只保留文档引用的记录和复现协议
+/experiments/**/*
+!/experiments/**/
+!/experiments/*.history.json
+!/experiments/workbench.png
+!/experiments/scenes/*.csv
+!/experiments/uhdll-4k/per_image.csv
+!/experiments/uhdll-4k/report*.json
+!/experiments/uhdll-extra/retinexformer/first-67.csv
+!/experiments/cuda-4090-20261226/paired/*.md
+!/experiments/cuda-4090-20261226/paired/4k_results.csv
+!/experiments/cuda-4090-20261226/paired/paired_intervals.csv
+!/experiments/cuda-4090-20261226/paired/protocol/**
+
+# 毕设只公开技术说明、图表与复核脚本
+/毕业设计材料/*
+!/毕业设计材料/系统/
+!/毕业设计材料/复现/
+!/毕业设计材料/实验整理/
+/毕业设计材料/**/*.pdf
+/毕业设计材料/**/*.docx
+/毕业设计材料/**/*.pptx
+/毕业设计材料/**/*.mp4
+/毕业设计材料/**/*日志.txt
+
+# 缓存和凭据也不能被上面的例外规则放行
+__pycache__/
+*.py[cod]
+
+.DS_Store
+~$*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
